@@ -9,3 +9,6 @@ https://radio-epg.auth.eu-west-1.amazoncognito.com/login?response_type=code&clie
 
 look at this for python authorizer:
 https://github.com/serverless/examples/blob/master/aws-python-auth0-custom-authorizers-api/lambda_handlers.py
+
+This looks promising...
+https://blog.codecentric.de/en/2018/04/aws-lambda-authorizer/
