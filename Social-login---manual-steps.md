@@ -5,10 +5,11 @@ https://radio-epg.auth.eu-west-1.amazoncognito.com/login?response_type=code&clie
 4. then login with google and get the code (in url)
 5. then call to get the tokens (id, access,...) /oauth2/token/grant_type=authorization_code&code=...
 6. create API GW with authorizer and send a request withe "Authorization" header=id token
-7. now we need to write an actual authorizer.
+7. now we will pass the interesting (email) values from the token to the lambda - in API GW resources, integration requests, mapping. select 'When there are no templates defined (recommended)', then set the mapping for application/json to this:
+```{
+   "context" : {
+		"email" : "$context.authorizer.claims.email"
+	}
+}```
+if you want other data, to the API GW, authorizers, click on your autho. and test with (pass id token for header) it will give you the list of params you can pass to the lambda.
 
-look at this for python authorizer:
-https://github.com/serverless/examples/blob/master/aws-python-auth0-custom-authorizers-api/lambda_handlers.py
-
-This looks promising...
-https://blog.codecentric.de/en/2018/04/aws-lambda-authorizer/
