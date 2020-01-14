@@ -13,3 +13,4 @@ https://radio-epg.auth.eu-west-1.amazoncognito.com/login?response_type=code&clie
 }```
 if you want other data, to the API GW, authorizers, click on your autho. and test with (pass id token for header) it will give you the list of params you can pass to the lambda.
 
+https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-enable-cognito-user-pool.html
